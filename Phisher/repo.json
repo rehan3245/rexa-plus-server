@@ -1,9 +1,0 @@
-{
-  "name": "Phisher Repo (Popup-suppressed personal feed)",
-  "iconUrl": "https://raw.githubusercontent.com/phisher98/TVVVV/refs/heads/main/Icons/RepoIcon.png",
-  "description": "Phisher Repository Personal-use mirror: popup-targeted packages are hosted here; other entries remain linked to the upstream feed.",
-  "manifestVersion": 1,
-  "pluginLists": [
-    "https://raw.githubusercontent.com/rehan3245/rexa-plus-server/main/Phisher/plugins.json"
-  ]
-}
