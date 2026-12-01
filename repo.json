@@ -1,7 +1,8 @@
 {
   "name": "Rexa+ Server",
   "iconUrl": "https://raw.githubusercontent.com/phisher98/TVVVV/refs/heads/main/Icons/RepoIcon.png",
-  "description": "Combined CloudStream plugin catalogs: Phisher, Raghav, Desi, and AllForU.",
+  "description": "Raxa+ the ultimate entertainment",
+  ",
   "manifestVersion": 1,
   "pluginLists": [
     "https://raw.githubusercontent.com/rehan3245/rexa-plus-server/main/Phisher/plugins.json",
