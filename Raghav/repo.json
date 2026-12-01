@@ -1,9 +1,0 @@
-{
-  "name": "raghav repo (Popup-suppressed personal feed)",
-  "iconUrl": "https://i.pinimg.com/236x/bb/d4/4b/bbd44b37f18e40a01543b8b4721b1cce.jpg",
-  "description": "CloudStream extensions by raghav anime with sub,dub and movies,series and cartoon in english and hindi Personal-use mirror: popup-targeted packages are hosted here; other entries remain linked to the upstream feed.",
-  "manifestVersion": 1,
-  "pluginLists": [
-    "https://raw.githubusercontent.com/rehan3245/rexa-plus-server/main/Raghav/plugins.json"
-  ]
-}
