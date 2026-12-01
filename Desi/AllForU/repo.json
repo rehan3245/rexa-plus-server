@@ -1,0 +1,9 @@
+{
+  "name": "AllForU (Popup-suppressed personal feed)",
+  "description": "MovieBox, Netflix, Hotstar & Prime Video — all in one Personal-use mirror: popup-targeted packages are hosted here; other entries remain linked to the upstream feed.",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/rehan3245/rexa-plus-server/main/Desi/AllForU/plugins.json"
+  ],
+  "iconUrl": "https://raw.githubusercontent.com/RVRBEAST76/allforu-repo/main/allforu-logo.jpg"
+}
