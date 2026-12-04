@@ -1,78 +1,65 @@
-# Combined CloudStream repository feed
+# StreamHub One Main Profile
 
-The root `repo.json` is the single CloudStream entrypoint. Its `pluginLists`
-array includes these complete catalogs:
+This guide and `main-profile-config.json` apply exclusively to StreamHub One
+v93, distributed from
+`Desi/plugins/StreamHubOne.cs3` in `rehan3245/rexa-plus-server`. They do not
+configure any other plugin or feed entry. The compiled package is not modified.
 
-- `Phisher/plugins.json` - 92 entries, 91 locally hosted patched packages
-- `Raghav/plugins.json` - 37 entries, 37 locally hosted patched packages
-- `Desi/plugins.json` - 31 entries, 8 locally hosted patched packages
-- `Desi/AllForU/plugins.json` - 45 entries, 44 locally hosted patched packages
+## Main Profile configuration
 
-All plugin entries remain in their catalogs. Untargeted plugins retain their
-upstream package URLs. The AllForU files are nested under `Desi/AllForU/`; its
-feed and all 44 locally hosted package URLs use that exact path and case.
+The sidecar defines nine Main Profile hubs: Netflix, HBO, Disney+, Paramount+,
+Indian Movies, South Indian Movies, Series, K-Drama, and Chinese Drama. Each
+hub has a Recently Added category, and every built-in or custom category
+supports a Recently Added view. Category filters use normalized platform,
+genre, label, language, and type IDs from StreamHub One's enabled-provider
+registry. The screenshot's 48 providers are treated as a dynamic registry;
+the count is informational and is not hard-coded as an enablement limit.
 
-The popup changes remain limited to the specific promotional/donation
-entrypoints. Generic dialog handling and login/REXA+ flows were not modified.
+Custom categories and subcategories can be created, enabled or disabled, and
+reordered. Their preferences are device-local. Hub-title activation toggles
+subcategories below the title. Touch layouts use tap and swipe; TV navigation
+uses D-pad focus, directional row movement, focus visibility, and Back-to-
+collapse behavior. Poster preferences are user-adjustable and default to the
+values visible in the screenshots: TMDB, bttr.cc, ratings-bar overlay, IMDb /
+Rotten Tomatoes / Metacritic, quality tags on, English, and TMDB w780.
 
-## Repository URL
+The Kids profile is not implemented and no Kids content or categories are
+included. Only a disabled `futureProfiles.kids` extension point is reserved for
+a later phase.
 
-The configured base URL is:
+## Distribution and runtime boundary
 
-`https://raw.githubusercontent.com/rehan3245/rexa-plus-server/main`
+The existing StreamHub One v93 entry in `Desi/plugins.json` distributes the
+compiled plugin. `main-profile-config.json` is a separate configuration
+sidecar; the current CloudStream feed format has no field that loads it or
+configures a Main Profile home screen. Hosting the sidecar alone does not
+change the app UI or provider settings.
 
-After the corrected files are pushed to `main`, add this one URL in CloudStream:
+A runtime consumer for StreamHub One would need these modules:
 
-`https://raw.githubusercontent.com/rehan3245/rexa-plus-server/main/repo.json`
+```ts
+interface ProviderAdapter {
+  listEnabledProviders(): Promise<ProviderRef[]>;
+  loadItems(query: ContentQuery): Promise<ProviderItem[]>;
+}
 
-The master manifest points to:
+interface MainProfileStore {
+  load(): Promise<MainProfileConfig>;
+  save(config: MainProfileConfig): Promise<void>;
+}
 
-- `https://raw.githubusercontent.com/rehan3245/rexa-plus-server/main/Phisher/plugins.json`
-- `https://raw.githubusercontent.com/rehan3245/rexa-plus-server/main/Raghav/plugins.json`
-- `https://raw.githubusercontent.com/rehan3245/rexa-plus-server/main/Desi/plugins.json`
-- `https://raw.githubusercontent.com/rehan3245/rexa-plus-server/main/Desi/AllForU/plugins.json`
-
-All package URLs hosted by this repository must match the same directory
-layout. External `repositoryUrl` values remain unchanged; no local icon assets
-are required by these feed files.
-
-## Audit fixes
-
-- The root `repo.json` and nested `Desi/AllForU/repo.json` now point to
-  `Desi/AllForU/plugins.json`.
-- All 44 locally hosted AllForU package URLs now use
-  `Desi/AllForU/plugins/<filename>.cs3`; package filenames and contents are
-  unchanged.
-- Confirmed 404 icon URLs were cleared to `null`; the empty NetMovie icon URL
-  was also set to `null`, and the invisible Unicode suffix was removed from
-  Hdhub4u's icon URL.
-- All 205 `.cs3` URLs returned successfully in the audit, with feed file sizes
-  and SHA-256 values matching the downloaded packages.
-- All ten local JSON files passed strict parsing. Seven other external icon
-  hosts were blocked or unreachable during the check (403, 530, or a network
-  error); they are not local package paths and were left unchanged.
-
-## Apply the fixes to GitHub
-
-The repository is already populated. From a machine with Git and access to the
-GitHub repository, clone it and copy this staging tree over the checkout:
-
-```powershell
-git clone https://github.com/rehan3245/rexa-plus-server.git
-Set-Location .\rexa-plus-server
-Copy-Item -Path 'C:\Users\FTC\Downloads\apkeasytool\1-Decompiled APKs\plugin_popup_repo_feeds_2026-11-30\*' -Destination . -Recurse -Force
-git add .
-git commit -m "Fix nested AllForU feed URLs"
-git push origin main
+interface HomeNavigationHost {
+  registerHomeEntry(id: "streamhub-one", view: MainProfileHome): void;
+  setPluginSwitcherVisible(visible: boolean): void;
+}
 ```
 
-This updates the root manifest, nested AllForU metadata/feed, and build
-manifest. The `.cs3` packages are retained; only incorrect feed paths are
-changed. Verify the four plugin-list URLs above load before adding the master
-URL to CloudStream.
+`ProviderAdapter` normalizes results from StreamHub One's enabled providers.
+`MainProfileStore` merges new defaults by stable ID while preserving local
+category choices. The responsive home view queries the selected hub/category
+and renders touch-friendly rows or D-pad-focusable TV rows.
 
-## Adding feeds later
-
-Append an additional absolute HTTPS `plugins.json` URL to the root `repo.json`'s
-`pluginLists` array, then commit it. Current CloudStream code allows up to ten
-plugin lists in that array. Keep all existing directories and URLs intact.
+Registering StreamHub One as the app's primary home entry and hiding the
+plugin-switcher popup are host-navigation operations. They cannot be applied
+through this plugin feed or sidecar; no host navigation implementation is
+present here. No other plugin configuration is changed by this sidecar.

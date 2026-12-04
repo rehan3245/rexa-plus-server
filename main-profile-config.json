@@ -1,0 +1,978 @@
+{
+  "schemaVersion": 1,
+  "id": "rexa.streamhub.main-profile",
+  "name": "StreamHub One - Main Profile",
+  "feed": {
+    "pluginName": "StreamHubOne",
+    "pluginVersion": 93,
+    "pluginArtifact": "https://raw.githubusercontent.com/rehan3245/rexa-plus-server/main/Desi/plugins/StreamHubOne.cs3",
+    "providerRegistry": "streamhub-one",
+    "expectedProviderCount": 48,
+    "enforceProviderCount": false,
+    "providerSelection": "all-enabled"
+  },
+  "profile": {
+    "id": "main",
+    "name": "Main Profile",
+    "enabled": true
+  },
+  "futureProfiles": {
+    "kids": {
+      "enabled": false,
+      "reservedExtensionPoint": "profile-modules"
+    }
+  },
+  "contentContract": {
+    "requiredFields": [
+      "id",
+      "providerId",
+      "title",
+      "type"
+    ],
+    "categoryFields": [
+      "platformId",
+      "genreIds",
+      "labelIds",
+      "languageCode",
+      "addedAt",
+      "releaseDate",
+      "rating"
+    ],
+    "posterFields": [
+      "posterUrl",
+      "backdropUrl"
+    ],
+    "categoryMatching": "normalized-ids"
+  },
+  "defaults": {
+    "recentlyAdded": {
+      "enabled": true,
+      "sortBy": "addedAt",
+      "direction": "desc",
+      "fallbackSortBy": "releaseDate",
+      "fallbackDirection": "desc"
+    },
+    "categoryManagement": {
+      "allowCustomCategories": true,
+      "allowCustomSubcategories": true,
+      "allowReorder": true,
+      "allowEnableDisable": true,
+      "allowDeleteCustomCategories": true,
+      "allowDeleteBuiltInCategories": false,
+      "storage": "device-local"
+    },
+    "customCategoryShape": {
+      "requiredFields": [
+        "id",
+        "title"
+      ],
+      "optionalFields": [
+        "platformIds",
+        "genreIds",
+        "labelIds",
+        "languageCodes",
+        "providerIds",
+        "sortBy"
+      ],
+      "recentlyAddedView": true
+    }
+  },
+  "navigation": {
+    "hubTitleAction": "toggle-subcategories",
+    "expandedSubcategoriesPosition": "below-hub-title",
+    "expandedByDefault": false,
+    "touch": {
+      "hubTitle": "tap-to-toggle",
+      "contentRows": "swipe-and-tap"
+    },
+    "remote": {
+      "selectHubTitle": "toggle-subcategories",
+      "leftRight": "move-focus-within-row",
+      "upDown": "move-between-rows",
+      "back": "collapse-current-hub-before-leaving",
+      "scrollFocusedItemIntoView": true
+    },
+    "preserveFocusAfterUpdate": true,
+    "rowTransitionMs": 180
+  },
+  "presentation": {
+    "mode": "responsive",
+    "phone": {
+      "hubNavigation": "scrollable-list",
+      "contentLayout": "horizontal-poster-rows"
+    },
+    "tablet": {
+      "hubNavigation": "navigation-rail",
+      "contentLayout": "adaptive-poster-grid"
+    },
+    "tv": {
+      "hubNavigation": "focusable-rail",
+      "contentLayout": "horizontal-poster-rows",
+      "showFocusIndicator": true
+    }
+  },
+  "visualSettings": {
+    "storage": "device-local",
+    "userAdjustable": true,
+    "catalogSource": "tmdb",
+    "posterService": "bttr.cc",
+    "posterOverlay": "ratings-bar",
+    "ratingsToShow": [
+      "imdb",
+      "rotten-tomatoes",
+      "metacritic"
+    ],
+    "showQualityTags": true,
+    "posterLanguage": "en",
+    "tmdbPosterResolution": "w780"
+  },
+  "hubs": [
+    {
+      "id": "netflix",
+      "title": "Netflix",
+      "order": 10,
+      "enabled": true,
+      "query": {
+        "providerSelection": "all-enabled",
+        "platformIds": [
+          "netflix"
+        ]
+      },
+      "categories": [
+        {
+          "id": "recently-added",
+          "title": "Recently Added",
+          "kind": "recently-added",
+          "order": 10,
+          "enabled": true,
+          "recentlyAddedView": true
+        },
+        {
+          "id": "trending-now",
+          "title": "Trending Now",
+          "order": 20,
+          "filter": {
+            "labelIdsAny": [
+              "trending"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "originals",
+          "title": "Originals",
+          "order": 30,
+          "filter": {
+            "labelIdsAny": [
+              "originals"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "action-thrillers",
+          "title": "Action & Thrillers",
+          "order": 40,
+          "filter": {
+            "genreIdsAny": [
+              "action",
+              "thriller"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "sci-fi-fantasy",
+          "title": "Sci-Fi & Fantasy",
+          "order": 50,
+          "filter": {
+            "genreIdsAny": [
+              "science-fiction",
+              "fantasy"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "documentaries",
+          "title": "Documentaries",
+          "order": 60,
+          "filter": {
+            "genreIdsAny": [
+              "documentary"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "top-rated",
+          "title": "Top Rated",
+          "order": 70,
+          "sort": {
+            "by": "rating",
+            "direction": "desc"
+          },
+          "recentlyAddedView": true
+        }
+      ],
+      "allowCustomCategories": true
+    },
+    {
+      "id": "hbo",
+      "title": "HBO",
+      "order": 20,
+      "enabled": true,
+      "query": {
+        "providerSelection": "all-enabled",
+        "platformIds": [
+          "hbo"
+        ]
+      },
+      "categories": [
+        {
+          "id": "recently-added",
+          "title": "Recently Added",
+          "kind": "recently-added",
+          "order": 10,
+          "enabled": true,
+          "recentlyAddedView": true
+        },
+        {
+          "id": "hbo-originals",
+          "title": "HBO Originals",
+          "order": 20,
+          "filter": {
+            "labelIdsAny": [
+              "hbo-original"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "warner-bros",
+          "title": "Warner Bros",
+          "order": 30,
+          "filter": {
+            "labelIdsAny": [
+              "warner-bros"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "prestige-drama",
+          "title": "Prestige Drama",
+          "order": 40,
+          "filter": {
+            "genreIdsAny": [
+              "drama"
+            ],
+            "labelIdsAny": [
+              "prestige"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "dc-universe",
+          "title": "DC Universe",
+          "order": 50,
+          "filter": {
+            "labelIdsAny": [
+              "dc"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "comedy-series",
+          "title": "Comedy Series",
+          "order": 60,
+          "filter": {
+            "genreIdsAny": [
+              "comedy"
+            ],
+            "typeIdsAny": [
+              "series"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "blockbuster-movies",
+          "title": "Blockbuster Movies",
+          "order": 70,
+          "filter": {
+            "labelIdsAny": [
+              "blockbuster"
+            ],
+            "typeIdsAny": [
+              "movie"
+            ]
+          },
+          "recentlyAddedView": true
+        }
+      ],
+      "allowCustomCategories": true
+    },
+    {
+      "id": "disney-plus",
+      "title": "Disney+",
+      "order": 30,
+      "enabled": true,
+      "query": {
+        "providerSelection": "all-enabled",
+        "platformIds": [
+          "disney-plus"
+        ]
+      },
+      "categories": [
+        {
+          "id": "recently-added",
+          "title": "Recently Added",
+          "kind": "recently-added",
+          "order": 10,
+          "enabled": true,
+          "recentlyAddedView": true
+        },
+        {
+          "id": "disney-classics",
+          "title": "Disney Classics",
+          "order": 20,
+          "filter": {
+            "labelIdsAny": [
+              "disney-classic"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "pixar",
+          "title": "Pixar",
+          "order": 30,
+          "filter": {
+            "labelIdsAny": [
+              "pixar"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "marvel",
+          "title": "Marvel",
+          "order": 40,
+          "filter": {
+            "labelIdsAny": [
+              "marvel"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "star-wars",
+          "title": "Star Wars",
+          "order": 50,
+          "filter": {
+            "labelIdsAny": [
+              "star-wars"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "national-geographic",
+          "title": "National Geographic",
+          "order": 60,
+          "filter": {
+            "labelIdsAny": [
+              "national-geographic"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "disney-channel",
+          "title": "Disney Channel",
+          "order": 70,
+          "filter": {
+            "labelIdsAny": [
+              "disney-channel"
+            ]
+          },
+          "recentlyAddedView": true
+        }
+      ],
+      "allowCustomCategories": true
+    },
+    {
+      "id": "paramount-plus",
+      "title": "Paramount+",
+      "order": 40,
+      "enabled": true,
+      "query": {
+        "providerSelection": "all-enabled",
+        "platformIds": [
+          "paramount-plus"
+        ]
+      },
+      "categories": [
+        {
+          "id": "recently-added",
+          "title": "Recently Added",
+          "kind": "recently-added",
+          "order": 10,
+          "enabled": true,
+          "recentlyAddedView": true
+        },
+        {
+          "id": "paramount-originals",
+          "title": "Paramount Originals",
+          "order": 20,
+          "filter": {
+            "labelIdsAny": [
+              "paramount-original"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "showtime",
+          "title": "Showtime",
+          "order": 30,
+          "filter": {
+            "labelIdsAny": [
+              "showtime"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "star-trek-universe",
+          "title": "Star Trek Universe",
+          "order": 40,
+          "filter": {
+            "labelIdsAny": [
+              "star-trek"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "action-adventure",
+          "title": "Action & Adventure",
+          "order": 50,
+          "filter": {
+            "genreIdsAny": [
+              "action",
+              "adventure"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "live-sports-events",
+          "title": "Live Sports/Events",
+          "order": 60,
+          "filter": {
+            "typeIdsAny": [
+              "sport",
+              "event"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "comedy",
+          "title": "Comedy",
+          "order": 70,
+          "filter": {
+            "genreIdsAny": [
+              "comedy"
+            ]
+          },
+          "recentlyAddedView": true
+        }
+      ],
+      "allowCustomCategories": true
+    },
+    {
+      "id": "indian-movies",
+      "title": "Indian Movies",
+      "order": 50,
+      "enabled": true,
+      "query": {
+        "providerSelection": "all-enabled",
+        "typeIdsAny": [
+          "movie"
+        ]
+      },
+      "categories": [
+        {
+          "id": "recently-added",
+          "title": "Recently Added",
+          "kind": "recently-added",
+          "order": 10,
+          "enabled": true,
+          "recentlyAddedView": true
+        },
+        {
+          "id": "hindi",
+          "title": "Hindi",
+          "order": 20,
+          "filter": {
+            "languageCodesAny": [
+              "hi"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "bengali",
+          "title": "Bengali",
+          "order": 30,
+          "filter": {
+            "languageCodesAny": [
+              "bn"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "marathi",
+          "title": "Marathi",
+          "order": 40,
+          "filter": {
+            "languageCodesAny": [
+              "mr"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "punjabi",
+          "title": "Punjabi",
+          "order": 50,
+          "filter": {
+            "languageCodesAny": [
+              "pa"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "gujarati",
+          "title": "Gujarati",
+          "order": 60,
+          "filter": {
+            "languageCodesAny": [
+              "gu"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "regional",
+          "title": "Regional",
+          "order": 70,
+          "filter": {
+            "labelIdsAny": [
+              "indian-regional"
+            ]
+          },
+          "recentlyAddedView": true
+        }
+      ],
+      "allowCustomCategories": true
+    },
+    {
+      "id": "south-indian-movies",
+      "title": "South Indian Movies",
+      "order": 60,
+      "enabled": true,
+      "query": {
+        "providerSelection": "all-enabled",
+        "typeIdsAny": [
+          "movie"
+        ]
+      },
+      "categories": [
+        {
+          "id": "recently-added",
+          "title": "Recently Added",
+          "kind": "recently-added",
+          "order": 10,
+          "enabled": true,
+          "recentlyAddedView": true
+        },
+        {
+          "id": "tamil",
+          "title": "Tamil",
+          "order": 20,
+          "filter": {
+            "languageCodesAny": [
+              "ta"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "telugu",
+          "title": "Telugu",
+          "order": 30,
+          "filter": {
+            "languageCodesAny": [
+              "te"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "malayalam",
+          "title": "Malayalam",
+          "order": 40,
+          "filter": {
+            "languageCodesAny": [
+              "ml"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "kannada",
+          "title": "Kannada",
+          "order": 50,
+          "filter": {
+            "languageCodesAny": [
+              "kn"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "tulu",
+          "title": "Tulu",
+          "order": 60,
+          "filter": {
+            "languageCodesAny": [
+              "tcy"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "dubbed",
+          "title": "Dubbed",
+          "order": 70,
+          "filter": {
+            "labelIdsAny": [
+              "dubbed"
+            ]
+          },
+          "recentlyAddedView": true
+        }
+      ],
+      "allowCustomCategories": true
+    },
+    {
+      "id": "series",
+      "title": "Series",
+      "order": 70,
+      "enabled": true,
+      "query": {
+        "providerSelection": "all-enabled",
+        "typeIdsAny": [
+          "series"
+        ]
+      },
+      "categories": [
+        {
+          "id": "recently-added",
+          "title": "Recently Added",
+          "kind": "recently-added",
+          "order": 10,
+          "enabled": true,
+          "recentlyAddedView": true
+        },
+        {
+          "id": "drama",
+          "title": "Drama",
+          "order": 20,
+          "filter": {
+            "genreIdsAny": [
+              "drama"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "crime",
+          "title": "Crime",
+          "order": 30,
+          "filter": {
+            "genreIdsAny": [
+              "crime"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "comedy",
+          "title": "Comedy",
+          "order": 40,
+          "filter": {
+            "genreIdsAny": [
+              "comedy"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "mystery",
+          "title": "Mystery",
+          "order": 50,
+          "filter": {
+            "genreIdsAny": [
+              "mystery"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "sci-fi-fantasy",
+          "title": "Sci-Fi & Fantasy",
+          "order": 60,
+          "filter": {
+            "genreIdsAny": [
+              "science-fiction",
+              "fantasy"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "reality",
+          "title": "Reality",
+          "order": 70,
+          "filter": {
+            "genreIdsAny": [
+              "reality"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "mini-series",
+          "title": "Mini-Series",
+          "order": 80,
+          "filter": {
+            "labelIdsAny": [
+              "mini-series"
+            ]
+          },
+          "recentlyAddedView": true
+        }
+      ],
+      "allowCustomCategories": true
+    },
+    {
+      "id": "k-drama",
+      "title": "K-Drama",
+      "order": 80,
+      "enabled": true,
+      "query": {
+        "providerSelection": "all-enabled",
+        "languageCodesAny": [
+          "ko"
+        ]
+      },
+      "categories": [
+        {
+          "id": "recently-added",
+          "title": "Recently Added",
+          "kind": "recently-added",
+          "order": 10,
+          "enabled": true,
+          "recentlyAddedView": true
+        },
+        {
+          "id": "romance",
+          "title": "Romance",
+          "order": 20,
+          "filter": {
+            "genreIdsAny": [
+              "romance"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "thriller",
+          "title": "Thriller",
+          "order": 30,
+          "filter": {
+            "genreIdsAny": [
+              "thriller"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "historical",
+          "title": "Historical",
+          "order": 40,
+          "filter": {
+            "genreIdsAny": [
+              "historical"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "comedy",
+          "title": "Comedy",
+          "order": 50,
+          "filter": {
+            "genreIdsAny": [
+              "comedy"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "action",
+          "title": "Action",
+          "order": 60,
+          "filter": {
+            "genreIdsAny": [
+              "action"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "fantasy",
+          "title": "Fantasy",
+          "order": 70,
+          "filter": {
+            "genreIdsAny": [
+              "fantasy"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "slice-of-life",
+          "title": "Slice of Life",
+          "order": 80,
+          "filter": {
+            "genreIdsAny": [
+              "slice-of-life"
+            ]
+          },
+          "recentlyAddedView": true
+        }
+      ],
+      "allowCustomCategories": true
+    },
+    {
+      "id": "chinese-drama",
+      "title": "Chinese Drama",
+      "order": 90,
+      "enabled": true,
+      "query": {
+        "providerSelection": "all-enabled",
+        "languageCodesAny": [
+          "zh"
+        ]
+      },
+      "categories": [
+        {
+          "id": "recently-added",
+          "title": "Recently Added",
+          "kind": "recently-added",
+          "order": 10,
+          "enabled": true,
+          "recentlyAddedView": true
+        },
+        {
+          "id": "historical",
+          "title": "Historical",
+          "order": 20,
+          "filter": {
+            "genreIdsAny": [
+              "historical"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "romance",
+          "title": "Romance",
+          "order": 30,
+          "filter": {
+            "genreIdsAny": [
+              "romance"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "wuxia",
+          "title": "Wuxia",
+          "order": 40,
+          "filter": {
+            "genreIdsAny": [
+              "wuxia"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "xianxia",
+          "title": "Xianxia",
+          "order": 50,
+          "filter": {
+            "genreIdsAny": [
+              "xianxia"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "modern",
+          "title": "Modern",
+          "order": 60,
+          "filter": {
+            "labelIdsAny": [
+              "modern-setting"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "mystery",
+          "title": "Mystery",
+          "order": 70,
+          "filter": {
+            "genreIdsAny": [
+              "mystery"
+            ]
+          },
+          "recentlyAddedView": true
+        },
+        {
+          "id": "fantasy",
+          "title": "Fantasy",
+          "order": 80,
+          "filter": {
+            "genreIdsAny": [
+              "fantasy"
+            ]
+          },
+          "recentlyAddedView": true
+        }
+      ],
+      "allowCustomCategories": true
+    }
+  ]
+}
