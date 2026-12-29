@@ -700,7 +700,7 @@
   {
     "url": "https://raw.githubusercontent.com/rehan3245/rexa-plus-server/main/Raghav/plugins/Toonix.cs3",
     "status": 1,
-    "version": 12,
+    "version": 14,
     "name": "Toonix",
     "internalName": "Toonix",
     "authors": [
@@ -718,7 +718,7 @@
     ],
     "iconUrl": "https://toonix.bond/icon.png?df3a3feb46702fd9",
     "apiVersion": 1,
-    "fileHash": "sha256-c42213f5d582fcba9df8a95efc314c5744e16735c0f363aae9b8eb71b8ada20c"
+    "fileHash": "sha256-e0ccc9a025f3a325cbd030a3adb6d1687d16ff681ad4af87b610d4d2d983069a"
   },
   {
     "url": "https://raw.githubusercontent.com/rehan3245/rexa-plus-server/main/Raghav/plugins/TorrentsV1.cs3",
